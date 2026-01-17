@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Khadhya Tatha Kirana Pasal - Retail Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+        }
+
+        body.nepali {
+            font-family: 'Mukta', sans-serif;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1a202c;
+            color: white;
+            padding: 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            background: #2d3748;
+            border-left: 3px solid #4299e1;
+        }
+
+        .lang-switcher {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .lang-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 16px 32px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .content-area {
+            padding: 32px;
+            flex: 1;
+        }
+
+        /* Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .card-footer {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-danger {
+            background: #fc8181;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #f56565;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: border 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #4299e1;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .clickable-row {
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2d3748;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Ledger specific */
+        .ledger-header {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .ledger-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .summary-item {
+            padding: 16px;
+            background: #f7fafc;
+            border-radius: 6px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #718096;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #4299e1;
+            border-bottom-color: #4299e1;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #4299e1;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0aec0;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stats-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #edf2f7;
+            color: #2d3748;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .ledger-entry {
+            padding: 12px;
+            background: #f7fafc;
+            border-left: 3px solid #4299e1;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .entry-date {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .entry-details {
+            font-size: 14px;
+            color: #2d3748;
+        }
+
+        .entry-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2c5282;
+        }
+
+        .success-box {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #22543d;
+        }
+
+        .warning-box {
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #7c2d12;
+        }
+
+        .print-btn {
+            background: white;
+            border: 1px solid #cbd5e0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .print-btn:hover {
+            background: #f7fafc;
+        }
+
+        @media print {
+            .sidebar, .top-bar, .btn, .action-buttons, .quick-actions, .print-btn {
+                display: none !important;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+        }
+
+        .totals-row {
+            background: #f7fafc;
+            font-weight: 700;
+            border-top: 2px solid #4299e1;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .export-btn {
+            background: #48bb78;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .export-btn:hover {
+            background: #38a169;
+        }
+
+        .ledger-balance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .ledger-balance-card .summary-label {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .ledger-balance-card .summary-value {
+            color: white;
+            font-size: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toast" id="toast"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1 data-en="Krishna Khadhya Tatha Kirana Pasal" data-ne="कृष्ण खाद्य तथा किराना पसल">Krishna Khadhya Tatha Kirana Pasal</h1>
+                <p data-en="Retail Management System" data-ne="खुद्रा व्यवस्थापन प्रणाली">Retail Management System</p>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-item active" onclick="navigateTo('dashboard')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span data-en="Dashboard" data-ne="ड्यासबोर्ड">Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('debtors')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span data-en="Debtors" data-ne="ग्राहकहरू">Debtors</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('products')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    <span data-en="Products" data-ne="उत्पादनहरू">Products</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('sales')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span data-en="Sales" data-ne="बिक्री">Sales</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span data-en="Reports" data-ne="रिपोर्ट">Reports</span>
+                </div>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn" onclick="toggleLanguage()">
+                    <span id="langBtnText">🇳🇵 नेपाली</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="top-bar-right">
+                    <span id="currentDate"></span>
+                    <span id="currentTime"></span>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <div class="card-header" data-en="TODAY'S SALES" data-ne="आजको बिक्री">TODAY'S SALES</div>
+                            <div class="card-value" id="todaySales">Rs 0</div>
+                            <div class="card-footer" data-en="Last updated: just now" data-ne="अन्तिम अपडेट: अहिले">Last updated: just now</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header" data-en="TOTAL OUTSTANDING" data-ne="कुल बाँकी रकम">TOTAL OUTSTANDING</div>
+                            <div class="card-value" id="totalOutstanding">Rs 0</div>
+                            <div class="card-footer" data-en="All debtors" data-ne="सबै ग्राहकहरू">All debtors</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header" data-en="CASH RECEIVED TODAY" data-ne="आज प्राप्त नगद">CASH RECEIVED TODAY</div>
+                            <div class="card-value" id="cashReceivedToday">Rs 0</div>
+                            <div class="card-footer" data-en="Payment collections" data-ne="भुक्तानी संकलन">Payment collections</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header" data-en="LOW STOCK ALERTS" data-ne="कम स्टक चेतावनी">LOW STOCK ALERTS</div>
+                            <div class="card-value" id="lowStockCount">0</div>
+                            <div class="card-footer" data-en="Items to restock" data-ne="पुनः स्टक गर्नुपर्ने वस्तुहरू">Items to restock</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom: 24px;">
+                        <div class="card">
+                            <h3 style="margin-bottom: 20px; font-size: 18px;" data-en="Recent Activity" data-ne="हालैका गतिविधि">Recent Activity</h3>
+                            <div id="recentActivity"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3 style="margin-bottom: 20px; font-size: 18px;" data-en="Quick Actions" data-ne="छिटो कार्यहरू">Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <button class="btn btn-primary" onclick="navigateTo('debtors')">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline; margin-right: 8px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                                    <span data-en="Manage Debtors" data-ne="ग्राहक व्यवस्थापन">Manage Debtors</span>
+                                </button>
+                                <button class="btn btn-primary" onclick="navigateTo('products')">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline; margin-right: 8px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                    <span data-en="View Products" data-ne="उत्पादन हेर्नुहोस्">View Products</span>
+                                </button>
+                                <button class="btn btn-primary" onclick="openAddSaleModal()">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline; margin-right: 8px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <span data-en="Record Cash Sale" data-ne="नगद बिक्री रेकर्ड">Record Cash Sale</span>
+                                </button>
+                                <button class="btn btn-primary" onclick="navigateTo('reports')">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline; margin-right: 8px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                    <span data-en="View Reports" data-ne="रिपोर्ट हेर्नुहोस्">View Reports</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 20px; font-size: 18px;" data-en="Top Debtors by Outstanding" data-ne="बाँकी रकमका शीर्ष ग्राहकहरू">Top Debtors by Outstanding</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-en="Debtor" data-ne="ग्राहक">Debtor</th>
+                                        <th data-en="Outstanding" data-ne="बाँकी रकम">Outstanding</th>
+                                        <th data-en="Action" data-ne="कार्य">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topDebtorsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debtors Page -->
+                <div id="debtors" class="page">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <input type="text" class="form-input search-box" data-en="Search debtors..." data-ne="ग्राहक खोज्नुहोस्..." placeholder="Search debtors..." id="debtorSearch" onkeyup="filterDebtors()">
+                        <button class="btn btn-primary" onclick="openAddDebtorModal()">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: inline; margin-right: 8px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span data-en="Add Debtor" data-ne="ग्राहक थप्नुहोस्">Add Debtor</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-en="Name" data-ne="नाम">Name</th>
+                                    <th data-en="Phone" data-ne="फोन">Phone</th>
+                                    <th data-en="Outstanding Balance" data-ne="बाँकी रकम">Outstanding Balance</th>
+                                    <th data-en="Actions" data-ne="कार्यहरू">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="debtorsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Debtor Ledger Page -->
+                <div id="debtorLedger" class="page">
+                    <div class="back-btn" onclick="navigateTo('debtors')">← Back to Debtors</div>
+                    
+                    <div class="quick-actions">
+                        <button class="print-btn" onclick="printLedger()">🖨️ Print Ledger</button>
+                        <button class="print-btn" onclick="exportLedgerCSV()">📊 Export CSV</button>
+                    </div>
+
+                    <div class="ledger-balance-card">
+                        <h2 id="ledgerDebtorName" style="font-size: 24px; margin-bottom: 20px;"></h2>
+                        <div class="ledger-summary">
+                            <div>
+                                <div class="summary-label">Total Purchases</div>
+                                <div class="summary-value" id="ledgerTotalPurchases">Rs 0</div>
+                            </div>
+                            <div>
+                                <div class="summary-label">Total Payments</div>
+                                <div class="summary-value" id="ledgerTotalPayments">Rs 0</div>
+                            </div>
+                            <div>
+                                <div class="summary-label">Outstanding Balance</div>
+                                <div class="summary-value" id="ledgerOutstanding">Rs 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('purchases')">Purchases <span class="stats-badge" id="purchaseCount">0</span></div>
+                        <div class="tab" onclick="switchTab('payments')">Payments <span class="stats-badge" id="paymentCount">0</span></div>
+                        <div class="tab" onclick="switchTab('statement')">Statement</div>
+                    </div>
+
+                    <div id="purchasesTab" class="tab-content active">
+                        <div class="card" style="margin-bottom: 24px;">
+                            <h3 style="margin-bottom: 20px; font-size: 16px; font-weight: 600;">Add Purchase</h3>
+                            <form onsubmit="addPurchase(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" class="form-input" id="purchaseDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Item Name</label>
+                                        <input type="text" class="form-input" id="purchaseItem" placeholder="e.g., Chocolate" list="productsList" required onchange="autofillProductPrice()">
+                                        <datalist id="productsList"></datalist>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Quantity</label>
+                                        <input type="number" class="form-input" id="purchaseQty" min="0.01" step="0.01" required onchange="calculatePurchaseTotal()">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Rate</label>
+                                        <input type="number" class="form-input" id="purchaseRate" min="0" step="0.01" required onchange="calculatePurchaseTotal()">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Total</label>
+                                    <input type="number" class="form-input" id="purchaseTotal" readonly style="font-weight: 700; font-size: 16px;">
+                                </div>
+                                <button type="submit" class="btn btn-primary"> Save Purchase</button>
+                            </form>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Item</th>
+                                        <th>Qty</th>
+                                        <th>Rate</th>
+                                        <th>Total</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchasesTable"></tbody>
+                                <tfoot>
+                                    <tr class="totals-row">
+                                        <td colspan="4" style="text-align: right;">TOTAL PURCHASES:</td>
+                                        <td id="purchasesTotalFooter">Rs 0</td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="paymentsTab" class="tab-content">
+                        <div class="card" style="margin-bottom: 24px;">
+                            <h3 style="margin-bottom: 20px; font-size: 16px; font-weight: 600;">Add Payment</h3>
+                            <form onsubmit="addPayment(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" class="form-input" id="paymentDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Amount Paid</label>
+                                        <input type="number" class="form-input" id="paymentAmount" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Payment Mode</label>
+                                    <select class="form-select" id="paymentMode" required>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Online">Online</option>
+                                        <option value="Cheque">Cheque</option>
+                                        <option value="Card">Card</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">💰 Save Payment</button>
+                            </form>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Mode</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentsTable"></tbody>
+                                <tfoot>
+                                    <tr class="totals-row">
+                                        <td style="text-align: right;">TOTAL PAYMENTS:</td>
+                                        <td id="paymentsTotalFooter">Rs 0</td>
+                                        <td colspan="2"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="statementTab" class="tab-content">
+                        <div class="info-box">
+                            📋 Complete transaction history for this debtor
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="statementTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="products" class="page">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <div>
+                            <h3 style="font-size: 18px;">Product Inventory</h3>
+                            <p style="font-size: 14px; color: #718096; margin-top: 4px;">Manage your product catalog and stock levels</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddProductModal()">+ Add Product</button>
+                    </div>
+
+                    <div class="warning-box" id="lowStockWarning" style="display: none;">
+                        ⚠️ You have <strong id="lowStockWarningCount">0</strong> products with low stock (below 10 units)
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Unit</th>
+                                    <th>Cost Price</th>
+                                    <th>Selling Price</th>
+                                    <th>Margin</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sales Page -->
+                <div id="sales" class="page">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h3 style="font-size: 18px;">Sales Records</h3>
+                        <button class="btn btn-primary" onclick="openAddSaleModal()">+ Add Cash Sale</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports" class="page">
+                    <h3 style="font-size: 18px; margin-bottom: 24px;">Profit & Loss Report</h3>
+
+                    <div class="filter-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">From Date</label>
+                                <input type="date" class="form-input" id="reportFromDate">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">To Date</label>
+                                <input type="date" class="form-input" id="reportToDate">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" onclick="generateReport()">📊 Generate Report</button>
+                            <button class="export-btn" onclick="exportReport()">📥 Export Report</button>
+                            <button class="print-btn" onclick="window.print()">🖨️ Print Report</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-cards" id="reportCards" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">TOTAL SALES</div>
+                            <div class="card-value" id="reportSales">Rs 0</div>
+                            <div class="card-footer">Revenue generated</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">TOTAL COST</div>
+                            <div class="card-value" id="reportCost">Rs 0</div>
+                            <div class="card-footer">Cost of goods sold</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">GROSS PROFIT</div>
+                            <div class="card-value" id="reportGrossProfit">Rs 0</div>
+                            <div class="card-footer">Sales - Cost</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">NET PROFIT</div>
+                            <div class="card-value" style="color: #48bb78;" id="reportNetProfit">Rs 0</div>
+                            <div class="card-footer">After expenses</div>
+                        </div>
+                    </div>
+
+                    <div id="reportBreakdown" style="display: none; margin-top: 24px;">
+                        <div class="card">
+                            <h3 style="margin-bottom: 20px; font-size: 16px; font-weight: 600;">Sales Breakdown</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Amount</th>
+                                            <th>Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="salesBreakdownTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card" style="margin-top: 24px;">
+                            <h3 style="margin-bottom: 20px; font-size: 16px; font-weight: 600;">Top Products</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Qty Sold</th>
+                                            <th>Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="topProductsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="font-size: 16px; font-weight: 600;">Expenses</h3>
+                            <button class="btn btn-secondary btn-small" onclick="openAddExpenseModal()">+ Add Expense</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Note</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTable"></tbody>
+                                <tfoot>
+                                    <tr class="totals-row">
+                                        <td colspan="2" style="text-align: right;">TOTAL EXPENSES:</td>
+                                        <td id="expensesTotalFooter">Rs 0</td>
+                                        <td colspan="2"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Debtor Modal -->
+    <div class="modal" id="addDebtorModal">
+        <div class="modal-content">
+            <div class="modal-header">Add New Debtor</div>
+            <form onsubmit="saveDebtor(event)">
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input type="text" class="form-input" id="debtorName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="text" class="form-input" id="debtorPhone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-input" id="debtorAddress">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Opening Balance</label>
+                    <input type="number" class="form-input" id="debtorOpeningBalance" value="0" step="0.01">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addDebtorModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal" id="addExpenseModal">
+        <div class="modal-content">
+            <div class="modal-header">Add Expense</div>
+            <form onsubmit="saveExpense(event)">
+                <div class="form-group">
+                    <label class="form-label">Date *</label>
+                    <input type="date" class="form-input" id="expenseDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <input type="text" class="form-input" id="expenseCategory" placeholder="e.g., Rent, Utilities" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount *</label>
+                    <input type="number" class="form-input" id="expenseAmount" required step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Note</label>
+                    <input type="text" class="form-input" id="expenseNote">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addExpenseModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize app
+        let currentDebtorId = null;
+        let currentTab = 'purchases';
+        let currentLanguage = 'en';
+
+        // Language translations
+        const translations = {
+            en: {
+                viewLedger: 'View Ledger',
+                delete: 'Delete',
+                edit: 'Edit',
+                save: 'Save',
+                cancel: 'Cancel',
+                noPurchasesYet: 'No purchases yet',
+                noPaymentsYet: 'No payments yet',
+                noTransactionsYet: 'No transactions yet',
+                noProductsYet: 'No products added yet',
+                noExpensesRecorded: 'No expenses recorded',
+                noRecentActivity: 'No recent activity',
+                noOutstandingBalances: 'No outstanding balances'
+            },
+            ne: {
+                viewLedger: 'खाता हेर्नुहोस्',
+                delete: 'मेटाउनुहोस्',
+                edit: 'सम्पादन',
+                save: 'सुरक्षित गर्नुहोस्',
+                cancel: 'रद्द गर्नुहोस्',
+                noPurchasesYet: 'अहिलेसम्म कुनै खरिद छैन',
+                noPaymentsYet: 'अहिलेसम्म कुनै भुक्तानी छैन',
+                noTransactionsYet: 'अहिलेसम्म कुनै लेनदेन छैन',
+                noProductsYet: 'अहिलेसम्म कुनै उत्पादन थपिएको छैन',
+                noExpensesRecorded: 'कुनै खर्च रेकर्ड गरिएको छैन',
+                noRecentActivity: 'हालैको कुनै गतिविधि छैन',
+                noOutstandingBalances: 'कुनै बाँकी रकम छैन'
+            }
+        };
+
+        // Toggle language
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ne' : 'en';
+            document.body.classList.toggle('nepali', currentLanguage === 'ne');
+            
+            // Update all data-en/data-ne elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (el.tagName === 'INPUT' && el.placeholder) {
+                    el.placeholder = el.getAttribute('data-' + currentLanguage);
+                } else {
+                    el.textContent = el.getAttribute('data-' + currentLanguage);
+                }
+            });
+            
+            // Update language button
+            document.getElementById('langBtnText').textContent = currentLanguage === 'en' ? '🇳🇵 नेपाली' : '🇺🇸 English';
+            
+            // Reload current page to update dynamic content
+            const activePage = document.querySelector('.page.active').id;
+            if (activePage === 'dashboard') loadDashboard();
+            else if (activePage === 'debtors') loadDebtors();
+            else if (activePage === 'products') loadProducts();
+            else if (activePage === 'sales') loadSales();
+            else if (activePage === 'reports') loadReports();
+            else if (activePage === 'debtorLedger') loadLedgerData();
+        }
+
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        // Initialize data in localStorage if not exists
+        function initializeData() {
+            if (!localStorage.getItem('products')) {
+                localStorage.setItem('products', JSON.stringify([
+                    {id: 1, name: 'Chocolate', category: 'Snacks', unit: 'pcs', costPrice: 80, sellingPrice: 100, stock: 50}
+                ]));
+            }
+            if (!localStorage.getItem('debtors')) {
+                localStorage.setItem('debtors', JSON.stringify([
+                    {id: 1, name: 'Sujit Thapa', phone: '9876543210', address: 'Kathmandu', openingBalance: 0}
+                ]));
+            }
+            if (!localStorage.getItem('purchases')) {
+                localStorage.setItem('purchases', JSON.stringify([
+                    {id: 1, debtorId: 1, date: '2026-01-15', itemName: 'Chocolate', qty: 1, rate: 100, total: 100}
+                ]));
+            }
+            if (!localStorage.getItem('payments')) {
+                localStorage.setItem('payments', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('sales')) {
+                localStorage.setItem('sales', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('expenses')) {
+                localStorage.setItem('expenses', JSON.stringify([]));
+            }
+        }
+
+        // Helper functions
+        function getData(key) {
+            return JSON.parse(localStorage.getItem(key) || '[]');
+        }
+
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function formatCurrency(amount) {
+            return 'Rs ' + parseFloat(amount).toFixed(2);
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${date.getDate()}-${months[date.getMonth()]}-${date.getFullYear()}`;
+        }
+
+        function getTodayDate() {
+            const today = new Date();
+            return today.toISOString().split('T')[0];
+        }
+
+        // Navigation
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(page).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+            
+            const titles = {
+                dashboard: 'Dashboard',
+                debtors: 'Debtors',
+                products: 'Products',
+                sales: 'Sales',
+                reports: 'Profit & Loss Reports'
+            };
+            document.getElementById('pageTitle').textContent = titles[page];
+            
+            if (page === 'dashboard') loadDashboard();
+            if (page === 'debtors') loadDebtors();
+            if (page === 'products') loadProducts();
+            if (page === 'sales') loadSales();
+            if (page === 'reports') loadReports();
+        }
+
+        function openDebtorLedger(debtorId) {
+            currentDebtorId = debtorId;
+            const debtor = getData('debtors').find(d => d.id === debtorId);
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('debtorLedger').classList.add('active');
+            document.getElementById('pageTitle').textContent = 'Debtor Ledger';
+            
+            document.getElementById('ledgerDebtorName').textContent = debtor.name;
+            document.getElementById('purchaseDate').value = getTodayDate();
+            document.getElementById('paymentDate').value = getTodayDate();
+            
+            loadLedgerData();
+        }
+
+        // Modal functions
+        function openAddDebtorModal() {
+            document.getElementById('addDebtorModal').classList.add('active');
+            document.getElementById('debtorName').value = '';
+            document.getElementById('debtorPhone').value = '';
+            document.getElementById('debtorAddress').value = '';
+            document.getElementById('debtorOpeningBalance').value = '0';
+        }
+
+        function openAddProductModal() {
+            document.getElementById('addProductModal').classList.add('active');
+            document.getElementById('productName').value = '';
+            document.getElementById('productCategory').value = '';
+            document.getElementById('productUnit').value = '';
+            document.getElementById('productCostPrice').value = '';
+            document.getElementById('productSellingPrice').value = '';
+            document.getElementById('productStock').value = '0';
+        }
+
+        function openAddSaleModal() {
+            document.getElementById('addSaleModal').classList.add('active');
+            document.getElementById('saleDate').value = getTodayDate();
+            document.getElementById('saleCustomer').value = '';
+            document.getElementById('saleAmount').value = '';
+        }
+
+        function openAddExpenseModal() {
+            document.getElementById('addExpenseModal').classList.add('active');
+            document.getElementById('expenseDate').value = getTodayDate();
+            document.getElementById('expenseCategory').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseNote').value = '';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+            
+            if (tab === 'statement') {
+                loadStatement();
+            }
+        }
+
+        // Auto-fill product price
+        function autofillProductPrice() {
+            const itemName = document.getElementById('purchaseItem').value;
+            const products = getData('products');
+            const product = products.find(p => p.name.toLowerCase() === itemName.toLowerCase());
+            
+            if (product) {
+                document.getElementById('purchaseRate').value = product.sellingPrice;
+                if (document.getElementById('purchaseQty').value) {
+                    calculatePurchaseTotal();
+                }
+            }
+        }
+
+        // Calculate functions
+        function calculatePurchaseTotal() {
+            const qty = parseFloat(document.getElementById('purchaseQty').value) || 0;
+            const rate = parseFloat(document.getElementById('purchaseRate').value) || 0;
+            document.getElementById('purchaseTotal').value = (qty * rate).toFixed(2);
+        }
+
+        function calculateOutstanding(debtorId) {
+            const debtor = getData('debtors').find(d => d.id === debtorId);
+            const purchases = getData('purchases').filter(p => p.debtorId === debtorId);
+            const payments = getData('payments').filter(p => p.debtorId === debtorId);
+            
+            const totalPurchases = purchases.reduce((sum, p) => sum + parseFloat(p.total), 0);
+            const totalPayments = payments.reduce((sum, p) => sum + parseFloat(p.amount), 0);
+            
+            return parseFloat(debtor.openingBalance) + totalPurchases - totalPayments;
+        }
+
+        // CRUD Operations - Debtors
+        function saveDebtor(e) {
+            e.preventDefault();
+            const debtors = getData('debtors');
+            const newDebtor = {
+                id: Date.now(),
+                name: document.getElementById('debtorName').value,
+                phone: document.getElementById('debtorPhone').value,
+                address: document.getElementById('debtorAddress').value,
+                openingBalance: parseFloat(document.getElementById('debtorOpeningBalance').value) || 0
+            };
+            debtors.push(newDebtor);
+            saveData('debtors', debtors);
+            closeModal('addDebtorModal');
+            loadDebtors();
+            showToast('Debtor added successfully!');
+        }
+
+        function deleteDebtor(id) {
+            if (confirm('Are you sure you want to delete this debtor? All related transactions will also be deleted.')) {
+                let debtors = getData('debtors').filter(d => d.id !== id);
+                let purchases = getData('purchases').filter(p => p.debtorId !== id);
+                let payments = getData('payments').filter(p => p.debtorId !== id);
+                
+                saveData('debtors', debtors);
+                saveData('purchases', purchases);
+                saveData('payments', payments);
+                loadDebtors();
+                showToast('Debtor deleted successfully!');
+            }
+        }
+
+        function filterDebtors() {
+            const search = document.getElementById('debtorSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#debtorsTable tr');
+            rows.forEach(row => {
+                const name = row.cells[0].textContent.toLowerCase();
+                row.style.display = name.includes(search) ? '' : 'none';
+            });
+        }
+
+        function loadDebtors() {
+            const debtors = getData('debtors');
+            const tbody = document.getElementById('debtorsTable');
+            tbody.innerHTML = '';
+            
+            debtors.forEach(debtor => {
+                const outstanding = calculateOutstanding(debtor.id);
+                const row = `
+                    <tr class="clickable-row" onclick="openDebtorLedger(${debtor.id})">
+                        <td>${debtor.name}</td>
+                        <td>${debtor.phone || '-'}</td>
+                        <td style="font-weight: 600; color: ${outstanding > 0 ? '#f56565' : '#48bb78'};">${formatCurrency(outstanding)}</td>
+                        <td onclick="event.stopPropagation();">
+                            <button class="btn btn-danger btn-small" onclick="deleteDebtor(${debtor.id})">${t('delete')}</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            if (debtors.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noProductsYet')}</td></tr>`;
+            }
+        }
+
+        // Ledger operations
+        function loadLedgerData() {
+            const purchases = getData('purchases').filter(p => p.debtorId === currentDebtorId);
+            const payments = getData('payments').filter(p => p.debtorId === currentDebtorId);
+            const debtor = getData('debtors').find(d => d.id === currentDebtorId);
+            
+            const totalPurchases = purchases.reduce((sum, p) => sum + parseFloat(p.total), 0);
+            const totalPayments = payments.reduce((sum, p) => sum + parseFloat(p.amount), 0);
+            const outstanding = parseFloat(debtor.openingBalance) + totalPurchases - totalPayments;
+            
+            document.getElementById('ledgerTotalPurchases').textContent = formatCurrency(totalPurchases);
+            document.getElementById('ledgerTotalPayments').textContent = formatCurrency(totalPayments);
+            document.getElementById('ledgerOutstanding').textContent = formatCurrency(outstanding);
+            
+            loadPurchasesTable();
+            loadPaymentsTable();
+            loadProductsDatalist();
+        }
+
+        function loadProductsDatalist() {
+            const products = getData('products');
+            const datalist = document.getElementById('productsList');
+            datalist.innerHTML = '';
+            products.forEach(p => {
+                datalist.innerHTML += `<option value="${p.name}">`;
+            });
+        }
+
+        function addPurchase(e) {
+            e.preventDefault();
+            const purchases = getData('purchases');
+            const itemName = document.getElementById('purchaseItem').value;
+            const qty = parseFloat(document.getElementById('purchaseQty').value);
+            const rate = parseFloat(document.getElementById('purchaseRate').value);
+            
+            const newPurchase = {
+                id: Date.now(),
+                debtorId: currentDebtorId,
+                date: document.getElementById('purchaseDate').value,
+                itemName: itemName,
+                qty: qty,
+                rate: rate,
+                total: qty * rate
+            };
+            
+            purchases.push(newPurchase);
+            saveData('purchases', purchases);
+            
+            // Update product stock if exists
+            const products = getData('products');
+            const product = products.find(p => p.name.toLowerCase() === itemName.toLowerCase());
+            if (product) {
+                product.stock -= qty;
+                saveData('products', products);
+            }
+            
+            document.getElementById('purchaseItem').value = '';
+            document.getElementById('purchaseQty').value = '';
+            document.getElementById('purchaseRate').value = '';
+            document.getElementById('purchaseTotal').value = '';
+            
+            loadLedgerData();
+            showToast('Purchase added successfully!');
+        }
+
+        function deletePurchase(id) {
+            if (confirm('Are you sure you want to delete this purchase?')) {
+                let purchases = getData('purchases').filter(p => p.id !== id);
+                saveData('purchases', purchases);
+                loadLedgerData();
+                showToast('Purchase deleted successfully!');
+            }
+        }
+
+        function loadPurchasesTable() {
+            const purchases = getData('purchases').filter(p => p.debtorId === currentDebtorId);
+            const tbody = document.getElementById('purchasesTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            purchases.reverse().forEach(purchase => {
+                total += parseFloat(purchase.total);
+                const row = `
+                    <tr>
+                        <td>${formatDate(purchase.date)}</td>
+                        <td>${purchase.itemName}</td>
+                        <td>${purchase.qty}</td>
+                        <td>${formatCurrency(purchase.rate)}</td>
+                        <td style="font-weight: 600;">${formatCurrency(purchase.total)}</td>
+                        <td>
+                            <button class="btn btn-danger btn-small" onclick="deletePurchase(${purchase.id})">${t('delete')}</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+            
+            if (purchases.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noPurchasesYet')}</td></tr>`;
+            }
+            
+            document.getElementById('purchasesTotalFooter').textContent = formatCurrency(total);
+            document.getElementById('purchaseCount').textContent = purchases.length;
+        }
+
+        function addPayment(e) {
+            e.preventDefault();
+            const payments = getData('payments');
+            const newPayment = {
+                id: Date.now(),
+                debtorId: currentDebtorId,
+                date: document.getElementById('paymentDate').value,
+                amount: parseFloat(document.getElementById('paymentAmount').value),
+                mode: document.getElementById('paymentMode').value
+            };
+            
+            payments.push(newPayment);
+            saveData('payments', payments);
+            
+            document.getElementById('paymentAmount').value = '';
+            
+            loadLedgerData();
+            showToast('Payment recorded successfully!');
+        }
+
+        function deletePayment(id) {
+            if (confirm('Are you sure you want to delete this payment?')) {
+                let payments = getData('payments').filter(p => p.id !== id);
+                saveData('payments', payments);
+                loadLedgerData();
+                showToast('Payment deleted successfully!');
+            }
+        }
+
+        function loadPaymentsTable() {
+            const payments = getData('payments').filter(p => p.debtorId === currentDebtorId);
+            const tbody = document.getElementById('paymentsTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            payments.reverse().forEach(payment => {
+                total += parseFloat(payment.amount);
+                const row = `
+                    <tr>
+                        <td>${formatDate(payment.date)}</td>
+                        <td style="font-weight: 600;">${formatCurrency(payment.amount)}</td>
+                        <td>${payment.mode}</td>
+                        <td>
+                            <button class="btn btn-danger btn-small" onclick="deletePayment(${payment.id})">${t('delete')}</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+            
+            if (payments.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noPaymentsYet')}</td></tr>`;
+            }
+            
+            document.getElementById('paymentsTotalFooter').textContent = formatCurrency(total);
+            document.getElementById('paymentCount').textContent = payments.length;
+        }
+
+        // Statement view
+        function loadStatement() {
+            const purchases = getData('purchases').filter(p => p.debtorId === currentDebtorId);
+            const payments = getData('payments').filter(p => p.debtorId === currentDebtorId);
+            const debtor = getData('debtors').find(d => d.id === currentDebtorId);
+            
+            const transactions = [
+                ...purchases.map(p => ({...p, type: 'purchase', date: p.date})),
+                ...payments.map(p => ({...p, type: 'payment', date: p.date}))
+            ].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            const tbody = document.getElementById('statementTable');
+            tbody.innerHTML = '';
+            
+            let balance = parseFloat(debtor.openingBalance);
+            
+            if (balance !== 0) {
+                tbody.innerHTML += `
+                    <tr style="background: #f7fafc;">
+                        <td>${currentLanguage === 'ne' ? 'सुरुवात' : 'Opening'}</td>
+                        <td>${currentLanguage === 'ne' ? 'सुरुवाती मौज्दात' : 'Opening Balance'}</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td style="font-weight: 700;">${formatCurrency(balance)}</td>
+                    </tr>
+                `;
+            }
+            
+            transactions.forEach(txn => {
+                if (txn.type === 'purchase') {
+                    balance += parseFloat(txn.total);
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${formatDate(txn.date)}</td>
+                            <td>${currentLanguage === 'ne' ? 'खरिद' : 'Purchase'} - ${txn.itemName} (${txn.qty} @ ${formatCurrency(txn.rate)})</td>
+                            <td style="color: #f56565; font-weight: 600;">${formatCurrency(txn.total)}</td>
+                            <td>-</td>
+                            <td style="font-weight: 700;">${formatCurrency(balance)}</td>
+                        </tr>
+                    `;
+                } else {
+                    balance -= parseFloat(txn.amount);
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${formatDate(txn.date)}</td>
+                            <td>${currentLanguage === 'ne' ? 'भुक्तानी' : 'Payment'} - ${txn.mode}</td>
+                            <td>-</td>
+                            <td style="color: #48bb78; font-weight: 600;">${formatCurrency(txn.amount)}</td>
+                            <td style="font-weight: 700;">${formatCurrency(balance)}</td>
+                        </tr>
+                    `;
+                }
+            });
+            
+            if (transactions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noTransactionsYet')}</td></tr>`;
+            } else {
+                tbody.innerHTML += `
+                    <tr class="totals-row">
+                        <td colspan="4" style="text-align: right;">${currentLanguage === 'ne' ? 'समापन मौज्दात:' : 'CLOSING BALANCE:'}</td>
+                        <td style="font-size: 18px;">${formatCurrency(balance)}</td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Print ledger
+        function printLedger() {
+            window.print();
+        }
+
+        // Export to CSV
+        function exportLedgerCSV() {
+            const debtor = getData('debtors').find(d => d.id === currentDebtorId);
+            const purchases = getData('purchases').filter(p => p.debtorId === currentDebtorId);
+            const payments = getData('payments').filter(p => p.debtorId === currentDebtorId);
+            
+            let csv = `Ledger for ${debtor.name}\n\n`;
+            csv += `Purchases\n`;
+            csv += `Date,Item,Quantity,Rate,Total\n`;
+            purchases.forEach(p => {
+                csv += `${p.date},${p.itemName},${p.qty},${p.rate},${p.total}\n`;
+            });
+            
+            csv += `\n\nPayments\n`;
+            csv += `Date,Amount,Mode\n`;
+            payments.forEach(p => {
+                csv += `${p.date},${p.amount},${p.mode}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${debtor.name}_ledger.csv`;
+            a.click();
+            
+            showToast('Ledger exported successfully!');
+        }
+
+        // Products
+        function saveProduct(e) {
+            e.preventDefault();
+            const products = getData('products');
+            const newProduct = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                unit: document.getElementById('productUnit').value,
+                costPrice: parseFloat(document.getElementById('productCostPrice').value),
+                sellingPrice: parseFloat(document.getElementById('productSellingPrice').value),
+                stock: parseFloat(document.getElementById('productStock').value) || 0
+            };
+            products.push(newProduct);
+            saveData('products', products);
+            closeModal('addProductModal');
+            loadProducts();
+            showToast('Product added successfully!');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                let products = getData('products').filter(p => p.id !== id);
+                saveData('products', products);
+                loadProducts();
+                showToast('Product deleted successfully!');
+            }
+        }
+
+        function loadProducts() {
+            const products = getData('products');
+            const tbody = document.getElementById('productsTable');
+            tbody.innerHTML = '';
+            
+            let lowStockCount = 0;
+            products.forEach(product => {
+                if (product.stock < 10) lowStockCount++;
+                
+                const margin = ((product.sellingPrice - product.costPrice) / product.costPrice * 100).toFixed(1);
+                const row = `
+                    <tr>
+                        <td><strong>${product.name}</strong></td>
+                        <td>${product.category || '-'}</td>
+                        <td>${product.unit || '-'}</td>
+                        <td>${formatCurrency(product.costPrice)}</td>
+                        <td>${formatCurrency(product.sellingPrice)}</td>
+                        <td style="color: ${margin > 0 ? '#48bb78' : '#f56565'}; font-weight: 600;">${margin}%</td>
+                        <td style="font-weight: 600; color: ${product.stock < 10 ? '#f56565' : product.stock < 20 ? '#ed8936' : '#48bb78'};">
+                            ${product.stock} ${product.unit || ''}
+                            ${product.stock < 10 ? `<span style="background: #fed7d7; color: #c53030; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 8px;">${currentLanguage === 'ne' ? 'कम' : 'LOW'}</span>` : ''}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary btn-small" onclick="editProduct(${product.id})">${t('edit')}</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteProduct(${product.id})">${t('delete')}</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+            
+            if (products.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noProductsYet')}</td></tr>`;
+            }
+            
+            if (lowStockCount > 0) {
+                document.getElementById('lowStockWarning').style.display = 'block';
+                document.getElementById('lowStockWarningCount').textContent = lowStockCount;
+            } else {
+                document.getElementById('lowStockWarning').style.display = 'none';
+            }
+        }
+
+        function editProduct(id) {
+            const products = getData('products');
+            const product = products.find(p => p.id === id);
+            
+            if (product) {
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category || '';
+                document.getElementById('productUnit').value = product.unit || '';
+                document.getElementById('productCostPrice').value = product.costPrice;
+                document.getElementById('productSellingPrice').value = product.sellingPrice;
+                document.getElementById('productStock').value = product.stock;
+                
+                // Update modal title and button
+                document.querySelector('#addProductModal .modal-header').textContent = 'Edit Product';
+                const form = document.querySelector('#addProductModal form');
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    product.name = document.getElementById('productName').value;
+                    product.category = document.getElementById('productCategory').value;
+                    product.unit = document.getElementById('productUnit').value;
+                    product.costPrice = parseFloat(document.getElementById('productCostPrice').value);
+                    product.sellingPrice = parseFloat(document.getElementById('productSellingPrice').value);
+                    product.stock = parseFloat(document.getElementById('productStock').value);
+                    
+                    saveData('products', products);
+                    closeModal('addProductModal');
+                    loadProducts();
+                    showToast('Product updated successfully!');
+                    
+                    // Reset form
+                    form.onsubmit = saveProduct;
+                    document.querySelector('#addProductModal .modal-header').textContent = 'Add New Product';
+                };
+                
+                document.getElementById('addProductModal').classList.add('active');
+            }
+        }
+
+        // Sales
+        function saveSale(e) {
+            e.preventDefault();
+            const sales = getData('sales');
+            const newSale = {
+                id: Date.now(),
+                date: document.getElementById('saleDate').value,
+                customer: document.getElementById('saleCustomer').value || 'Walk-in',
+                amount: parseFloat(document.getElementById('saleAmount').value),
+                type: 'Cash'
+            };
+            sales.push(newSale);
+            saveData('sales', sales);
+            closeModal('addSaleModal');
+            loadSales();
+            showToast('Sale recorded successfully!');
+        }
+
+        function loadSales() {
+            const sales = getData('sales');
+            const purchases = getData('purchases');
+            
+            const allSales = [...sales, ...purchases.map(p => ({
+                date: p.date,
+                customer: getData('debtors').find(d => d.id === p.debtorId)?.name || 'Unknown',
+                amount: p.total,
+                type: 'Credit'
+            }))];
+            
+            allSales.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            const tbody = document.getElementById('salesTable');
+            tbody.innerHTML = '';
+            
+            allSales.forEach(sale => {
+                const row = `
+                    <tr>
+                        <td>${formatDate(sale.date)}</td>
+                        <td>${sale.customer}</td>
+                        <td style="font-weight: 600;">${formatCurrency(sale.amount)}</td>
+                        <td><span style="padding: 4px 12px; background: ${sale.type === 'Cash' ? '#48bb78' : '#ed8936'}; color: white; border-radius: 12px; font-size: 12px;">${sale.type}</span></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Expenses
+        function saveExpense(e) {
+            e.preventDefault();
+            const expenses = getData('expenses');
+            const newExpense = {
+                id: Date.now(),
+                date: document.getElementById('expenseDate').value,
+                category: document.getElementById('expenseCategory').value,
+                amount: parseFloat(document.getElementById('expenseAmount').value),
+                note: document.getElementById('expenseNote').value
+            };
+            expenses.push(newExpense);
+            saveData('expenses', expenses);
+            closeModal('addExpenseModal');
+            loadExpenses();
+            showToast('Expense added successfully!');
+        }
+
+        function deleteExpense(id) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                let expenses = getData('expenses').filter(e => e.id !== id);
+                saveData('expenses', expenses);
+                loadExpenses();
+                showToast('Expense deleted successfully!');
+            }
+        }
+
+        function loadExpenses() {
+            const expenses = getData('expenses');
+            const tbody = document.getElementById('expensesTable');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            expenses.reverse().forEach(expense => {
+                total += parseFloat(expense.amount);
+                const row = `
+                    <tr>
+                        <td>${formatDate(expense.date)}</td>
+                        <td>${expense.category}</td>
+                        <td style="font-weight: 600;">${formatCurrency(expense.amount)}</td>
+                        <td>${expense.note || '-'}</td>
+                        <td>
+                            <button class="btn btn-danger btn-small" onclick="deleteExpense(${expense.id})">${t('delete')}</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+            
+            if (expenses.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0;">${t('noExpensesRecorded')}</td></tr>`;
+            }
+            
+            document.getElementById('expensesTotalFooter').textContent = formatCurrency(total);
+        }
+
+        // Reports
+        function loadReports() {
+            loadExpenses();
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            document.getElementById('reportFromDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('reportToDate').value = getTodayDate();
+        }
+
+        function generateReport() {
+            const fromDate = new Date(document.getElementById('reportFromDate').value);
+            const toDate = new Date(document.getElementById('reportToDate').value);
+            
+            const sales = getData('sales');
+            const purchases = getData('purchases');
+            const expenses = getData('expenses');
+            const products = getData('products');
+            
+            const filteredSales = sales.filter(s => {
+                const d = new Date(s.date);
+                return d >= fromDate && d <= toDate;
+            });
+            
+            const filteredPurchases = purchases.filter(p => {
+                const d = new Date(p.date);
+                return d >= fromDate && d <= toDate;
+            });
+            
+            const filteredExpenses = expenses.filter(e => {
+                const d = new Date(e.date);
+                return d >= fromDate && d <= toDate;
+            });
+            
+            const cashSales = filteredSales.reduce((sum, s) => sum + s.amount, 0);
+            const creditSales = filteredPurchases.reduce((sum, p) => sum + p.total, 0);
+            const totalSales = cashSales + creditSales;
+            
+            let totalCost = 0;
+            filteredPurchases.forEach(p => {
+                const product = products.find(pr => pr.name.toLowerCase() === p.itemName.toLowerCase());
+                if (product) {
+                    totalCost += p.qty * product.costPrice;
+                } else {
+                    totalCost += p.total * 0.7;
+                }
+            });
+            
+            const grossProfit = totalSales - totalCost;
+            const totalExpenses = filteredExpenses.reduce((sum, e) => sum + e.amount, 0);
+            const netProfit = grossProfit - totalExpenses;
+            
+            document.getElementById('reportSales').textContent = formatCurrency(totalSales);
+            document.getElementById('reportCost').textContent = formatCurrency(totalCost);
+            document.getElementById('reportGrossProfit').textContent = formatCurrency(grossProfit);
+            document.getElementById('reportNetProfit').textContent = formatCurrency(netProfit);
+            document.getElementById('reportCards').style.display = 'grid';
+            document.getElementById('reportBreakdown').style.display = 'block';
+            
+            // Sales breakdown
+            const breakdownTbody = document.getElementById('salesBreakdownTable');
+            breakdownTbody.innerHTML = `
+                <tr>
+                    <td>Cash Sales</td>
+                    <td style="font-weight: 600;">${formatCurrency(cashSales)}</td>
+                    <td>${totalSales > 0 ? ((cashSales / totalSales) * 100).toFixed(1) : 0}%</td>
+                </tr>
+                <tr>
+                    <td>Credit Sales</td>
+                    <td style="font-weight: 600;">${formatCurrency(creditSales)}</td>
+                    <td>${totalSales > 0 ? ((creditSales / totalSales) * 100).toFixed(1) : 0}%</td>
+                </tr>
+                <tr class="totals-row">
+                    <td>Total</td>
+                    <td>${formatCurrency(totalSales)}</td>
+                    <td>100%</td>
+                </tr>
+            `;
+            
+            // Top products
+            const productSales = {};
+            filteredPurchases.forEach(p => {
+                if (!productSales[p.itemName]) {
+                    productSales[p.itemName] = { qty: 0, revenue: 0 };
+                }
+                productSales[p.itemName].qty += parseFloat(p.qty);
+                productSales[p.itemName].revenue += parseFloat(p.total);
+            });
+            
+            const topProducts = Object.entries(productSales)
+                .sort((a, b) => b[1].revenue - a[1].revenue)
+                .slice(0, 10);
+            
+            const topProductsTbody = document.getElementById('topProductsTable');
+            topProductsTbody.innerHTML = '';
+            
+            if (topProducts.length > 0) {
+                topProducts.forEach(([name, data]) => {
+                    topProductsTbody.innerHTML += `
+                        <tr>
+                            <td>${name}</td>
+                            <td>${data.qty}</td>
+                            <td style="font-weight: 600;">${formatCurrency(data.revenue)}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                topProductsTbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 20px; color: #a0aec0;">No product sales in this period</td></tr>';
+            }
+            
+            showToast('Report generated successfully!');
+        }
+
+        // Export report
+        function exportReport() {
+            const fromDate = document.getElementById('reportFromDate').value;
+            const toDate = document.getElementById('reportToDate').value;
+            
+            let csv = `Profit & Loss Report\n`;
+            csv += `Period: ${fromDate} to ${toDate}\n\n`;
+            csv += `Summary\n`;
+            csv += `Total Sales,${document.getElementById('reportSales').textContent}\n`;
+            csv += `Total Cost,${document.getElementById('reportCost').textContent}\n`;
+            csv += `Gross Profit,${document.getElementById('reportGrossProfit').textContent}\n`;
+            csv += `Total Expenses,${document.getElementById('expensesTotalFooter').textContent}\n`;
+            csv += `Net Profit,${document.getElementById('reportNetProfit').textContent}\n`;
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `profit_loss_report_${fromDate}_to_${toDate}.csv`;
+            a.click();
+            
+            showToast('Report exported successfully!');
+        }
+
+        // Dashboard
+        function loadDashboard() {
+            const today = getTodayDate();
+            const sales = getData('sales');
+            const purchases = getData('purchases');
+            const payments = getData('payments');
+            const debtors = getData('debtors');
+            const products = getData('products');
+            
+            const todaySales = sales.filter(s => s.date === today).reduce((sum, s) => sum + s.amount, 0) +
+                              purchases.filter(p => p.date === today).reduce((sum, p) => sum + p.total, 0);
+            
+            let totalOutstanding = 0;
+            const debtorOutstandings = [];
+            debtors.forEach(d => {
+                const outstanding = calculateOutstanding(d.id);
+                totalOutstanding += outstanding;
+                if (outstanding > 0) {
+                    debtorOutstandings.push({ name: d.name, id: d.id, amount: outstanding });
+                }
+            });
+            
+            const cashToday = payments.filter(p => p.date === today && p.mode === 'Cash')
+                                    .reduce((sum, p) => sum + p.amount, 0);
+            
+            const lowStock = products.filter(p => p.stock < 10).length;
+            
+            document.getElementById('todaySales').textContent = formatCurrency(todaySales);
+            document.getElementById('totalOutstanding').textContent = formatCurrency(totalOutstanding);
+            document.getElementById('cashReceivedToday').textContent = formatCurrency(cashToday);
+            document.getElementById('lowStockCount').textContent = lowStock;
+            
+            const allTransactions = [
+                ...purchases.map(p => ({type: 'Purchase', date: p.date, desc: `${getData('debtors').find(d => d.id === p.debtorId)?.name} - ${p.itemName}`, amount: p.total})),
+                ...payments.map(p => ({type: 'Payment', date: p.date, desc: `${getData('debtors').find(d => d.id === p.debtorId)?.name} - ${formatCurrency(p.amount)}`, amount: p.amount})),
+                ...sales.map(s => ({type: 'Cash Sale', date: s.date, desc: `${s.customer} - ${formatCurrency(s.amount)}`, amount: s.amount}))
+            ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
+            
+            const activityDiv = document.getElementById('recentActivity');
+            activityDiv.innerHTML = allTransactions.length > 0 ? 
+                allTransactions.map(t => `
+                    <div style="padding: 12px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between;">
+                        <div>
+                            <strong style="color: ${t.type === 'Payment' ? '#48bb78' : '#4299e1'};">${currentLanguage === 'ne' ? (t.type === 'Purchase' ? 'खरिद' : t.type === 'Payment' ? 'भुक्तानी' : 'नगद बिक्री') : t.type}</strong>
+                            <div style="font-size: 13px; color: #718096; margin-top: 4px;">${t.desc}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600;">${formatCurrency(t.amount)}</div>
+                            <div style="font-size: 12px; color: #a0aec0;">${formatDate(t.date)}</div>
+                        </div>
+                    </div>
+                `).join('') :
+                `<div style="text-align: center; padding: 40px; color: #a0aec0;">${t('noRecentActivity')}</div>`;
+            
+            // Top debtors
+            debtorOutstandings.sort((a, b) => b.amount - a.amount);
+            const topDebtorsTbody = document.getElementById('topDebtorsTable');
+            topDebtorsTbody.innerHTML = '';
+            
+            if (debtorOutstandings.length > 0) {
+                debtorOutstandings.slice(0, 5).forEach(d => {
+                    topDebtorsTbody.innerHTML += `
+                        <tr>
+                            <td>${d.name}</td>
+                            <td style="font-weight: 600; color: #f56565;">${formatCurrency(d.amount)}</td>
+                            <td>
+                                <button class="btn btn-primary btn-small" onclick="openDebtorLedger(${d.id})">${t('viewLedger')}</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } else {
+                topDebtorsTbody.innerHTML = `<tr><td colspan="3" style="text-align: center; padding: 20px; color: #a0aec0;">${t('noOutstandingBalances')}</td></tr>`;
+            }
+        }
+
+        
+        function updateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric'});
+            const time = now.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+            document.getElementById('currentDate').textContent = date;
+            document.getElementById('currentTime').textContent = time;
+        }
+
+      
+        window.onload = function() {
+            initializeData();
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadDashboard();
+        };
+    </script>
+</body>
+</html>
+                </div>
+            </form>
+        </div>
+    </div>
+
+ 
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">Add New Product</div>
+            <form onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label class="form-label">Product Name *</label>
+                    <input type="text" class="form-input" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-input" id="productCategory">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Unit</label>
+                    <input type="text" class="form-input" id="productUnit" placeholder="e.g., pcs, kg, ltr">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Cost Price *</label>
+                        <input type="number" class="form-input" id="productCostPrice" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Selling Price *</label>
+                        <input type="number" class="form-input" id="productSellingPrice" required step="0.01" min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Opening Stock</label>
+                    <input type="number" class="form-input" id="productStock" value="0" step="0.01" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addProductModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Sale Modal -->
+    <div class="modal" id="addSaleModal">
+        <div class="modal-content">
+            <div class="modal-header">Add Cash Sale</div>
+            <form onsubmit="saveSale(event)">
+                <div class="form-group">
+                    <label class="form-label">Date *</label>
+                    <input type="date" class="form-input" id="saleDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Customer Name</label>
+                    <input type="text" class="form-input" id="saleCustomer" placeholder="Walk-in customer">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount *</label>
+                    <input type="number" class="form-input" id="saleAmount" required step="0.01" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addSaleModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
